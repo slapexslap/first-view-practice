@@ -1,0 +1,690 @@
+@charset "UTF-8";
+/* 基本設定 */
+@font-face {
+  font-family: "Zen Kaku Gothic New";
+  font-style: normal;
+  font-weight: 700;
+  src: url("../webfonts/ZenKakuGothicNew-Bold.woff2") format("woff2"), url("../webfonts/ZenKakuGothicNew-Bold.woff") format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans JP";
+  font-style: normal;
+  font-weight: 500;
+  src: url("../webfonts/NotoSansJP-Medium.woff2") format("woff2"), url("../webfonts/NotoSansJP-Medium.woff") format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Jost";
+  font-style: normal;
+  font-weight: 600;
+  src: url("../webfonts/Jost-SemiBold.woff2") format("woff2"), url("../webfonts/Jost-SemiBold.woff") format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Antonio";
+  font-style: normal;
+  font-weight: 400;
+  src: url("../webfonts/Antonio-Regular.woff2") format("woff2"), url("../webfonts/Antonio-Regular.woff") format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Reenie Beanie";
+  font-style: normal;
+  font-weight: 400;
+  src: url("../webfonts/ReenieBeanie-Regular.woff2") format("woff2"), url("../webfonts/ReenieBeanie-Regular.woff") format("woff");
+  font-display: swap;
+}
+/*============================================
+	― 変数設定
+=============================================*/
+/*===================================================================================================
+□ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ 
+
+〇 GLOBAL 〇
+
+□ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ 
+====================================================================================================*/
+/*============================================
+	― PC表示
+=============================================*/
+.pc-disblock {
+  display: block;
+}
+
+.pc-disline {
+  display: inline;
+}
+
+.pc-dislineblock {
+  display: inline-block;
+}
+
+.pc-none {
+  display: none;
+}
+
+.sp-disblock {
+  display: none;
+}
+
+.sp-disline {
+  display: none;
+}
+
+.sp-dislineblock {
+  display: none;
+}
+
+/*============================================
+    ― スマホ表示切り替え
+=============================================*/
+@media screen and (max-width: 767px) {
+  .pc-disblock {
+    display: none;
+  }
+  .pc-disline {
+    display: none;
+  }
+  .pc-dislineblock {
+    display: none;
+  }
+  .sp-disblock {
+    display: block;
+  }
+  .sp-disline {
+    display: inline;
+  }
+  .sp-dislineblock {
+    display: inline-block;
+  }
+  .sp-none {
+    display: none;
+  }
+}
+/* modules */
+/*===================================================================================================
+□ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ 
+
+〇 HEADER 〇
+
+□ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ 
+====================================================================================================*/
+header {
+  overflow: hidden;
+  font-family: "Zen Kaku Gothic New";
+}
+header nav {
+  position: relative;
+  box-shadow: rgba(86, 139, 114, 0.2) 0 2px 8px 0;
+  background: #fff;
+}
+header nav::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: linear-gradient(90deg, #09828b, #2888b6);
+  width: 100%;
+  height: 5px;
+}
+header nav .inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1920px;
+  margin: 0 auto 0;
+  padding: 25px 2% 20px 2%;
+}
+header nav .inner .left {
+  display: flex;
+  align-items: center;
+}
+header nav .inner .left .logo {
+  display: flex;
+  align-items: center;
+  line-height: 1.1;
+}
+header nav .inner .left .logo .icon {
+  width: 50px;
+  height: auto;
+}
+header nav .inner .left .logo span {
+  font-family: "Jost";
+  font-weight: 600;
+  background: linear-gradient(90deg, #09828b, #2888b6);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 45px;
+  padding: 0 0 0 10px;
+}
+header nav .inner .left h1 {
+  color: #1a859f;
+  font-family: "Noto Sans JP";
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 2px;
+  font-size: 14px;
+  padding: 7px 0 0 20px;
+}
+header nav .inner .right .button {
+  display: inline-block;
+  border-radius: 100px;
+  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+  background: linear-gradient(90deg, #e2611b, #f2a02b);
+  padding: 5px 50px 10px 50px;
+}
+header nav .inner .right .button .sub {
+  text-align: center;
+  margin: 0, 0, 0, 0;
+}
+header nav .inner .right .button .sub p {
+  display: inline-block;
+  border: solid 2px #e97a21;
+  border-radius: 100px;
+  background: #fff;
+  padding: 0 30px 0 30px;
+}
+header nav .inner .right .button .sub p span {
+  font-weight: 700;
+  background: linear-gradient(90deg, #e2611b, #f2a02b);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 15px;
+}
+header nav .inner .right .button .main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 0 0 0;
+}
+header nav .inner .right .button .main .icon {
+  width: 25px;
+  height: auto;
+}
+header nav .inner .right .button .main p {
+  color: #fff;
+  font-weight: 700;
+  font-size: 20px;
+  padding: 0 10px 0 10px;
+}
+header nav .inner .right .button .main .arrow {
+  width: 20px;
+  height: auto;
+}
+header .first-view {
+  position: relative;
+  background-image: radial-gradient(at 87% 78%, hsl(168, 68%, 86%) 0px, transparent 50%), radial-gradient(at 19% 43%, hsl(120, 100%, 98%) 0px, transparent 50%), radial-gradient(at 80% 100%, hsl(132, 87%, 96%) 0px, transparent 50%);
+  background-color: hsl(70, 64%, 96%);
+  padding: 50px 0 60px 0;
+}
+header .first-view .back {
+  position: absolute;
+  z-index: 1;
+  display: inline-block;
+  font-family: "Antonio";
+  line-height: 1;
+  opacity: 0.1;
+  background: linear-gradient(90deg, #09828b, #2888b6);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  mix-blend-mode: multiply;
+  letter-spacing: 7px;
+  font-size: 98px;
+}
+header .first-view .back.left-top {
+  left: 0;
+  top: 0;
+}
+header .first-view .back.right-bottom {
+  right: 0;
+  bottom: 0;
+}
+header .first-view .inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row-reverse;
+  max-width: 1920px;
+  margin: 0 auto 0;
+  padding: 0 5% 0 5%;
+}
+header .first-view .inner .text {
+  padding: 0 80px 0 0;
+}
+header .first-view .inner .text h3 {
+  display: flex;
+  align-items: center;
+}
+header .first-view .inner .text h3::before {
+  content: "";
+  background: linear-gradient(90deg, #09828b, #2888b6);
+  width: 100px;
+  height: 2px;
+}
+header .first-view .inner .text h3 .catch {
+  display: inline-block;
+  background: linear-gradient(90deg, #09828b, #2888b6);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 24px;
+  padding: 0 0 0 10px;
+}
+header .first-view .inner .text h2 .line {
+  transform: skew(-10deg);
+}
+header .first-view .inner .text h2 .line .catch {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(90deg, #09828b, #2888b6);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 53px;
+}
+header .first-view .inner .text h2 .line .catch .small {
+  font-size: 0.75em;
+}
+header .first-view .inner .text h2 .line .catch::before {
+  content: "";
+  position: absolute;
+  opacity: 0.3;
+  left: 0;
+  bottom: 10px;
+  background: linear-gradient(90deg, #09828b, #2888b6);
+  width: 100%;
+  height: 9px;
+}
+header .first-view .inner .text h2 .line02 {
+  display: flex;
+  align-items: center;
+  margin: 10px 0 0 0;
+}
+header .first-view .inner .text h2 .line02 .square {
+  display: inline-block;
+  line-height: 1.1;
+  border: solid 4px #2287ac;
+  padding: 2px 24px 5px 24px;
+}
+header .first-view .inner .text h2 .line02 .square .fade-text {
+  opacity: 1;
+  background: linear-gradient(90deg, #09828b, #2888b6);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 2px;
+  font-size: 49px;
+  transition: opacity 0.5s ease;
+}
+header .first-view .inner .text h2 .line02 .square .fade-text.hidden {
+  opacity: 0;
+}
+header .first-view .inner .text h2 .line02 .plane {
+  display: inline-block;
+  transform: skew(-10deg);
+  background: linear-gradient(90deg, #09828b, #2888b6);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 53px;
+}
+header .first-view .inner .text h2 .line02 .plane .small {
+  font-size: 0.75em;
+}
+header .first-view .inner .text .category {
+  display: flex;
+  align-items: center;
+  margin: 20px 0 0 0;
+}
+header .first-view .inner .text .category li {
+  overflow: hidden;
+  position: relative;
+  color: #fff;
+  font-weight: 700;
+  box-shadow: rgba(45, 105, 91, 0.2) 0 7px 29px 0;
+  background: linear-gradient(45deg, #09828b, #3c9ecc);
+  letter-spacing: 2px;
+  font-size: 25px;
+  margin: 0 10px 0 0;
+  padding: 2px 20px 2px 20px;
+}
+header .first-view .inner .text .category li::before {
+  content: "";
+  position: absolute;
+  left: -150%;
+  top: 0;
+  opacity: 0.8;
+  transform: skewX(-30deg);
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.8) 50%, rgba(255, 255, 255, 0) 100%);
+  mix-blend-mode: overlay;
+  width: 150%;
+  height: 100%;
+  animation: shine 4s infinite forwards;
+}
+@keyframes shine {
+  0% {
+    left: -150%;
+  }
+  50% {
+    left: 150%;
+  }
+  100% {
+    left: 150%;
+  }
+}
+header .first-view .inner .text .category li:last-child {
+  margin: 0 0 0 0;
+}
+header .first-view .inner .text .sentence {
+  margin: 20px 0 0 0;
+}
+header .first-view .inner .text .sentence p {
+  color: #41767f;
+  font-family: "Noto Sans JP";
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: 2px;
+  font-size: 20px;
+}
+header .first-view .inner .text .sentence p br.br01 {
+  display: none;
+}
+header .first-view .inner .text .sentence p br.br02 {
+  display: block;
+}
+header .first-view .inner .text .sentence p br.br03 {
+  display: none;
+}
+header .first-view .inner .text .feat {
+  margin: 20px 0 0 0;
+}
+header .first-view .inner .text .feat ul {
+  display: flex;
+}
+header .first-view .inner .text .feat ul li {
+  display: flex;
+  align-items: center;
+  margin: 0 15px 0 0;
+}
+header .first-view .inner .text .feat ul li img {
+  width: 50px;
+  height: auto;
+}
+header .first-view .inner .text .feat ul li p {
+  display: inline-block;
+  line-height: 1.1;
+  background: linear-gradient(45deg, #b7812b, #d98c29);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-align: center;
+  font-size: 20px;
+}
+header .first-view .inner .text .feat ul li p .number {
+  font-family: "Jost";
+  font-size: 55px;
+}
+header .first-view .inner .text .feat ul li p .middle {
+  font-size: 1.2em;
+}
+header .first-view .inner .text .feat ul li p .kome {
+  font-size: 0.6em;
+}
+header .first-view .inner .text .feat ul li:last-child {
+  margin: 0 0 0 0;
+}
+header .first-view .inner .text .feat .caution {
+  color: #a8bdbe;
+  font-size: 13px;
+  margin: 30px 0 0 0;
+}
+header .first-view .inner .splide {
+  width: 730px;
+  position: relative;
+}
+header .first-view .inner .splide .badge {
+  position: absolute;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  right: -40px;
+  top: -40px;
+  width: 180px;
+  height: 180px;
+}
+header .first-view .inner .splide .badge::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  opacity: 0.4;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border: solid 3px #fff;
+  border-radius: 50%;
+  width: calc(100% - 20px);
+  height: calc(100% - 20px);
+}
+header .first-view .inner .splide .badge .bg {
+  position: absolute;
+  z-index: 1;
+  opacity: 0.92;
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  height: 100%;
+  animation: rotate 12s linear infinite;
+}
+@keyframes rotate {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+header .first-view .inner .splide .badge .cover {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+}
+header .first-view .inner .splide .badge .cover .semi {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 80px;
+  background: #fff;
+  padding: 3px 15px 3px 15px;
+}
+header .first-view .inner .splide .badge .cover .semi img {
+  width: 14px;
+}
+header .first-view .inner .splide .badge .cover .semi span {
+  color: #09828b;
+  font-size: 16px;
+  padding: 0 3px 0 3px;
+}
+header .first-view .inner .splide .badge .cover .line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  margin: 10px 0 0 0;
+}
+header .first-view .inner .splide .badge .cover .line .tate {
+  writing-mode: vertical-rl;
+  letter-spacing: 2px;
+  text-align: center;
+  font-size: 22px;
+}
+header .first-view .inner .splide .badge .cover .line .number {
+  font-family: "Jost";
+  line-height: 1.1;
+  letter-spacing: -1px;
+  font-size: 43px;
+}
+header .first-view .inner .splide .badge .cover .line .en {
+  font-family: "Jost";
+  font-size: 28px;
+}
+header .first-view .inner .splide .badge .cover .line.line02 {
+  margin: 0 0 0 0;
+}
+header .first-view .inner .splide .splide__track {
+  width: 100%;
+}
+header .first-view .inner .splide .splide__track .splide__list {
+  width: 100%;
+}
+header .first-view .inner .splide .splide__track .splide__list .splide__slide {
+  position: relative;
+  box-shadow: rgba(45, 105, 91, 0.2) 0 7px 29px 0;
+  width: 100%;
+  height: 450px;
+}
+header .first-view .inner .splide .splide__track .splide__list .splide__slide .thumb {
+  overflow: hidden;
+  position: relative;
+  line-height: 0;
+  width: 100%;
+  height: 100%;
+}
+header .first-view .inner .splide .splide__track .splide__list .splide__slide .thumb::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  opacity: 0;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -40%);
+  border: solid 6px #09828b;
+  width: 40%;
+  height: 40%;
+  transition: all 0.6s linear 0s;
+}
+header .first-view .inner .splide .splide__track .splide__list .splide__slide .thumb img {
+  -o-object-fit: cover;
+     object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+header .first-view .inner .splide .splide__track .splide__list .splide__slide .en {
+  position: absolute;
+  z-index: 12;
+  color: #09828b;
+  font-family: "Reenie Beanie";
+  left: 50%;
+  bottom: 0;
+  letter-spacing: 2px;
+  white-space: nowrap;
+  font-size: 60px;
+  opacity: 0;
+  transform: translate(-50%, -80px) rotate(0deg);
+  transition: opacity 0.3s ease 0.3s, transform 0.3s ease 0.3s;
+}
+header .first-view .inner .splide .splide__track .splide__list .splide__slide .line {
+  position: absolute;
+  z-index: 20;
+  text-align: center;
+  width: 100%;
+  opacity: 0;
+}
+header .first-view .inner .splide .splide__track .splide__list .splide__slide .line p {
+  display: inline-block;
+  font-weight: 700;
+  letter-spacing: 3px;
+  font-size: 23px;
+  padding: 5px 45px 5px 55px;
+}
+header .first-view .inner .splide .splide__track .splide__list .splide__slide .line.line01 {
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%, 50px) rotate(0deg);
+  transition: opacity 0.3s ease 1s, transform 0.3s ease 1s;
+}
+header .first-view .inner .splide .splide__track .splide__list .splide__slide .line.line01 p {
+  color: #09828b;
+  clip-path: polygon(5% 0%, 100% 0%, 95% 100%, 0% 100%);
+  background: #fff;
+}
+header .first-view .inner .splide .splide__track .splide__list .splide__slide .line.line02 {
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%, 50px) rotate(0deg);
+  transition: opacity 0.3s ease 1.3s, transform 0.3s ease 1.3s;
+}
+header .first-view .inner .splide .splide__track .splide__list .splide__slide .line.line02 p {
+  color: #fff;
+  clip-path: polygon(5% 0%, 100% 0%, 95% 100%, 0% 100%);
+  background: linear-gradient(90deg, #09828b, #2888b6);
+}
+header .first-view .inner .splide .splide__track .splide__list .splide__slide.is-active .thumb:before {
+  opacity: 0.4;
+  transform: translate(-50%, -50%);
+  width: calc(94% + 8px);
+  height: 94%;
+}
+header .first-view .inner .splide .splide__track .splide__list .splide__slide.is-active .en {
+  opacity: 1;
+  transform: translate(-50%, -150px) rotate(-3deg);
+}
+header .first-view .inner .splide .splide__track .splide__list .splide__slide.is-active .line {
+  opacity: 1;
+}
+header .first-view .inner .splide .splide__track .splide__list .splide__slide.is-active .line.line01 {
+  transform: translate(calc(-50% - 40px), -100px) rotate(-5deg);
+}
+header .first-view .inner .splide .splide__track .splide__list .splide__slide.is-active .line.line02 {
+  transform: translate(calc(-50% + 40px), -55px) rotate(-5deg);
+}
+header .first-view {
+  /**********************************************************************************
+  □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □  
+
+  ◆	Stylesheet: 1281px～1440px(中型ノートPC向け)までのモニタで適用	◆
+
+  start----------------------------------------------------------------------------*/
+}
+header .first-view {
+  /* 1281px～1440px responsive-close */
+  /**********************************************************************************
+  □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □  
+
+  ◆	Stylesheet: 1024px～1280px(小型PC)までのモニタで適用	◆
+
+  start----------------------------------------------------------------------------*/
+}
+header .first-view {
+  /* 1024px～1280px responsive-close */
+  /**********************************************************************************
+  □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □  
+
+  ◆	Stylesheet: 768px～1023px(iPad縦からiPad横)までのモニタで適用	◆
+
+  start----------------------------------------------------------------------------*/
+}
+header .first-view {
+  /* 768px～1023px responsive-closed */
+  /*end ----------------------------------------------------------------------------
+  □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ 
+  **********************************************************************************/
+  /**********************************************************************************
+   □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ 
+
+  ◆	Stylesheet: 767pxまで(スマホ)のモニタで適用	◆
+
+  □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ 
+  start----------------------------------------------------------------------------*/
+}
+header .first-view {
+  /* 767px responsive-closed */
+  /*end ----------------------------------------------------------------------------
+  □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ □ 
+  **********************************************************************************/
+}/*# sourceMappingURL=style.css.map */
